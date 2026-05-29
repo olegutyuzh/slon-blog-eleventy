@@ -1,0 +1,94 @@
+  <!-- ===== MEMORY ACTIONS ===== -->
+  <section class="section memory-actions memory-scene">
+    <!-- ФОНОВИЙ СЛОН -->
+    <!-- <div class="elephant-bg"></div> -->
+
+    <div class="memory-inner">
+
+      <h2 class="memory-title" data-i18n="memory_title_stories">Якщо щось відгукнулось</h2>
+
+      <p class="memory-subtitle" data-i18n="memory_subtitle_stories">Можна не пояснювати, що саме. Достатньо запалити свічку або написати одне речення.</p>
+
+      <!-- ===== Дві кнопки (як було) ===== -->
+      <div class="memory-buttons">
+      
+        <button id="lightCandleBtn" type="button" class="memory-btn">
+          <span class="memory-btn-icon">
+            <img src="img/candle.svg" alt="" aria-hidden="true" class="slon-svg" />
+          </span>
+          <span data-i18n="light_candle">Запалити свічку</span>
+        </button>
+      
+        <a href="memory-new.html" class="memory-btn">
+          <span class="memory-btn-icon">
+            <img src="img/message.svg" alt="" aria-hidden="true" class="slon-svg" />
+          </span>
+          <span data-i18n="leave_message">Залишити слова</span>
+        </a>
+      
+      </div>
+      
+      <!-- ===== Маленький лічильник прямо під кнопками ===== -->
+      <div class="candle-counter-line">
+        <span class="candle-counter-line-number" id="candlesCount">0</span>
+        <span class="candle-counter-line-text" data-i18n="candle_counter_line_stories">
+          свічок від тих, кому теж відгукнулось
+        </span>
+      </div>
+      
+      <!-- ===== Картка свічки — зʼявляється після кліку ===== -->
+      <div id="candleCard" class="candle-card" hidden>
+      
+        <!-- Стан "щойно запалена" — пропозиція підписати -->
+        <div id="candleStateLit" class="candle-card-state">
+          <div class="candle-card-icon">
+            <img src="./../img/candle.svg" alt="" aria-hidden="true" class="slon-svg" />
+          </div>
+          <p class="candle-card-text" data-i18n="candle_lit_message">
+            Світло памʼяті горить
+          </p>
+      
+          <div class="candle-sign-form">
+            <p class="candle-sign-text" data-i18n="candle_sign_prompt">
+              Ваше імʼя залишиться поряд
+            </p>
+            <input
+              type="text"
+              id="candleName"
+              class="candle-name-input"
+              maxlength="80"
+              data-i18n-placeholder="candle_name_placeholder"
+              placeholder="Як до вас звертатись" />
+            <div class="candle-sign-actions">
+              <button type="button" id="signCandleBtn" class="memory-btn candle-sign-btn">
+                <span data-i18n="candle_sign_btn">Підписати</span>
+              </button>
+              <a href="#" id="skipCandleBtn" class="candle-skip" data-i18n="candle_skip">
+                пропустити
+              </a>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Стан "вже підписано / повторний візит" -->
+        <div id="candleStateDone" class="candle-card-state" hidden>
+          <div class="candle-card-icon">
+            <img src="./../img/candle.svg" alt="" aria-hidden="true" class="slon-svg" />
+          </div>
+          <p class="candle-card-text" data-i18n="candle_done_message">
+            Ваша свічка горить
+          </p>
+          <div class="candle-done-name" id="candleDoneName"></div>
+        </div>
+      
+      </div>
+
+      <!-- ===== CANDLE ===== -->
+      <div id="candleContainer" class="candle-visual candle-scene">
+
+        <p class="candle-text" data-i18n="candle_text">Свічку запалено</p>
+
+      </div>
+
+    </div>
+  </section>
