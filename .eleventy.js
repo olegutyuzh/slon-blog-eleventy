@@ -89,6 +89,12 @@ module.exports = function (eleventyConfig) {
     return `<p class="aside" data-i18n="${key}">${text}</p>`;
   });
 
+  // Звичайний абзац — це текст думки.: {% thought "Текст укр", "Text en" %}
+  eleventyConfig.addShortcode('thought', (uk, en) => {
+    const { key, uk: text } = bilingual(uk, en);
+    return `<p class="thought" data-i18n="${key}">${text}</p>`;
+  });
+
   // Фото: {% photo "/img/..jpg", "підпис укр", "caption en", "portrait" %}
   // Підпис двомовний через i18n; alt теж.
   eleventyConfig.addShortcode('photo', (src, capUk = '', capEn = '', variant = 'portrait') => {
