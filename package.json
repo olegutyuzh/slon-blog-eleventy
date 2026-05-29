@@ -1,0 +1,16 @@
+{
+  "name": "slon-stories",
+  "version": "1.0.0",
+  "description": "Історії сайту-пам'яті — генеруються Eleventy",
+  "private": true,
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy && node copy-dist.js",
+    "build:only": "eleventy",
+    "copy": "node copy-dist.js",
+    "debug": "DEBUG=Eleventy* eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

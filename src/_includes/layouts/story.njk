@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+permalink: "/stories/{{ page.fileSlug }}.html"
+---
+{# beginStory ставить поточний slug для генерації ключів тіла.
+   Метаполя реєструємо ДО контенту, щоб ключі були готові. #}
+{% beginStory page.fileSlug %}
+{% set kTitle %}{% field title_uk, title_en %}{% endset %}
+{% set kLede %}{% field lede_uk, lede_en %}{% endset %}
+{% set kAuthor %}{% field author_uk, author_en %}{% endset %}
+{% set _nav %}{% regKey "navtitle_" + page.fileSlug, title_uk, title_en %}{% endset %}
+
+<section class="bio-hero bio-hero--centered story-hero">
+  <div class="bio-hero-bg" aria-hidden="true">
+    <div class="bio-hero-bg-glow"></div>
+    <div class="bio-hero-bg-haze"></div>
+  </div>
+  <div class="bio-hero-inner">
+    <div class="bio-hero-content">
+
+      <div class="story-hero-meta">
+        <span class="story-hero-category" data-i18n="stories_filter_{{ category }}">{{ categories[category].uk }}</span>
+        <span class="story-hero-dot" aria-hidden="true">·</span>
+        <span class="story-hero-date">
+          <span data-lang-content="uk">{{ date | dateUk }}</span>
+          <span data-lang-content="en">{{ date | dateEn }}</span>
+        </span>
+      </div>
+
+      <h1 class="bio-hero-title" data-i18n="{{ kTitle | trim }}">{{ title_uk }}</h1>
+
+      <div class="bio-hero-divider"></div>
+
+      <p class="story-hero-lede" data-i18n="{{ kLede | trim }}">{{ lede_uk }}</p>
+
+      {% if author_uk %}
+      <div class="story-hero-byline">
+        <span class="story-hero-byline__label" data-i18n="story_byline_label">Розповідає</span>
+        <span class="story-hero-byline__divider" aria-hidden="true"></span>
+        <span class="story-hero-byline__name" data-i18n="{{ kAuthor | trim }}">{{ author_uk }}</span>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<section class="section bio-chapter">
+  <div class="section-inner bio-chapter-inner">
+    <div class="bio-content">
+
+      {# Тіло — через штатний контент. Шорткоди в .md уже відрендерені. #}
+      {{ content | safe }}
+
+      {% include "partials/share.njk" %}
+
+      <div class="bio-divider"></div>
+
+      {% set posts = collections.stories %}
+      {% set idx = 0 %}
+      {% for pp in posts %}{% if pp.fileSlug == page.fileSlug %}{% set idx = loop.index0 %}{% endif %}{% endfor %}
+      {% set prev = posts[idx + 1] %}
+      {% set next = posts[idx - 1] %}
+
+      <nav class="post-nav">
+        {% if prev %}
+        <a href="/stories/{{ prev.fileSlug }}.html" class="post-nav-link post-nav-prev">
+          <span class="post-nav-label">&larr; <span data-i18n="story_nav_prev">Попередня</span></span>
+          <span class="post-nav-title" data-i18n="navtitle_{{ prev.fileSlug }}">{{ prev.data.title_uk }}</span>
+        </a>
+        {% endif %}
+        {% if next and idx > 0 %}
+        <a href="/stories/{{ next.fileSlug }}.html" class="post-nav-link post-nav-next">
+          <span class="post-nav-label"><span data-i18n="story_nav_next">Наступна</span> &rarr;</span>
+          <span class="post-nav-title" data-i18n="navtitle_{{ next.fileSlug }}">{{ next.data.title_uk }}</span>
+        </a>
+        {% endif %}
+      </nav>
+
+      <div class="post-back">
+        <a href="/stories.html" class="btn" data-i18n="story_back_to_list">&larr; Усі історії</a>
+      </div>
+
+    </div>
+  </div>
+</section>

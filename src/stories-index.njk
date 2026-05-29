@@ -1,0 +1,118 @@
+---
+layout: layouts/base.njk
+permalink: /stories.html
+title_uk: Історії
+eleventyExcludeFromCollections: true
+---
+{% beginStory "index" %}
+<section class="bio-hero bio-hero--centered">
+  <div class="bio-hero-bg" aria-hidden="true">
+    <div class="bio-hero-bg-glow"></div>
+    <div class="bio-hero-bg-haze"></div>
+  </div>
+  <div class="bio-hero-inner">
+    <div class="bio-hero-content">
+      <div class="bio-hero-kicker" data-i18n="stories_kicker">Блог пам'яті</div>
+      <h1 class="bio-hero-title" data-i18n="stories_title">Історії</h1>
+      <div class="bio-hero-divider"></div>
+      <p class="bio-hero-lede" data-i18n="stories_subtitle">Спогади, події, маленькі та великі історії про Ігоря — від родини, друзів і побратимів.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bio-chapter">
+  <div class="section-inner bio-chapter-inner">
+
+    {% set posts = collections.stories %}
+    {% set cAll = posts | length %}
+    {% set cTribute = 0 %}{% set cMaidan = 0 %}{% set cService = 0 %}{% set cEvents = 0 %}
+    {% for p in posts %}
+      {% if p.data.category == "tribute" %}{% set cTribute = cTribute + 1 %}{% endif %}
+      {% if p.data.category == "maidan" %}{% set cMaidan = cMaidan + 1 %}{% endif %}
+      {% if p.data.category == "service" %}{% set cService = cService + 1 %}{% endif %}
+      {% if p.data.category == "events" %}{% set cEvents = cEvents + 1 %}{% endif %}
+    {% endfor %}
+
+    <div class="stories-filters" role="tablist" aria-label="Фільтр історій">
+      <button type="button" class="stories-filter is-active" data-filter="all" role="tab" aria-selected="true">
+        <span class="stories-filter-label" data-i18n="stories_filter_all">Усі</span>
+        <span class="stories-filter-count">{{ cAll }}</span>
+      </button>
+      <button type="button" class="stories-filter" data-filter="tribute" role="tab" aria-selected="false"{% if cTribute == 0 %} disabled{% endif %}>
+        <span class="stories-filter-label" data-i18n="stories_filter_tribute">Вшанування</span>
+        <span class="stories-filter-count">{{ cTribute }}</span>
+      </button>
+      <button type="button" class="stories-filter" data-filter="maidan" role="tab" aria-selected="false"{% if cMaidan == 0 %} disabled{% endif %}>
+        <span class="stories-filter-label" data-i18n="stories_filter_maidan">Майдан</span>
+        <span class="stories-filter-count">{{ cMaidan }}</span>
+      </button>
+      <button type="button" class="stories-filter" data-filter="service" role="tab" aria-selected="false"{% if cService == 0 %} disabled{% endif %}>
+        <span class="stories-filter-label" data-i18n="stories_filter_service">Служба</span>
+        <span class="stories-filter-count">{{ cService }}</span>
+      </button>
+      <button type="button" class="stories-filter" data-filter="events" role="tab" aria-selected="false"{% if cEvents == 0 %} disabled{% endif %}>
+        <span class="stories-filter-label" data-i18n="stories_filter_events">Події</span>
+        <span class="stories-filter-count">{{ cEvents }}</span>
+      </button>
+    </div>
+
+    <div class="stories-list">
+      {% for story in posts %}
+      {% set d = story.data %}
+      {% set _nav %}{% regKey "navtitle_" + story.fileSlug, d.title_uk, d.title_en %}{% endset %}
+      <article class="story-card" data-category="{{ d.category }}">
+        <a href="/stories/{{ story.fileSlug }}.html" class="story-card-photo">
+          <img src="{{ d.image }}" alt="{{ d.title_uk }}" loading="lazy" />
+        </a>
+        <div class="story-card-body">
+          <div class="story-card-meta">
+            <span class="story-card-category" data-i18n="stories_filter_{{ d.category }}">{{ categories[d.category].uk }}</span>
+            <span class="story-card-date">
+              <span data-lang-content="uk">{{ d.date | dateUk }}</span>
+              <span data-lang-content="en">{{ d.date | dateEn }}</span>
+            </span>
+          </div>
+          <h2 class="story-card-title">
+            <a href="/stories/{{ story.fileSlug }}.html" data-i18n="navtitle_{{ story.fileSlug }}">{{ d.title_uk }}</a>
+          </h2>
+          {% set lk %}{% field d.lede_uk, d.lede_en %}{% endset %}
+          <p class="story-card-lede" data-i18n="{{ lk | trim }}">{{ d.lede_uk }}</p>
+          <div class="story-card-footer">
+            {% set ak %}{% field d.author_uk, d.author_en %}{% endset %}
+            <div class="story-card-author" data-i18n="{{ ak | trim }}">{{ d.author_uk }}</div>
+            <a href="/stories/{{ story.fileSlug }}.html" class="story-card-more" data-i18n="stories_read_more">Читати &rarr;</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  var filters = document.querySelectorAll('.stories-filter');
+  var cards = document.querySelectorAll('.story-card');
+  function applyFilter(cat) {
+    cards.forEach(function(card) {
+      card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+    });
+    filters.forEach(function(f) {
+      var active = f.dataset.filter === cat;
+      f.classList.toggle('is-active', active);
+      f.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+  filters.forEach(function(f) {
+    f.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (f.disabled) return;
+      applyFilter(f.dataset.filter);
+      history.replaceState(null, '', '#' + f.dataset.filter);
+    });
+  });
+  var initial = (location.hash || '#all').slice(1);
+  if (['all','tribute','maidan','service','events'].indexOf(initial) >= 0) applyFilter(initial);
+})();
+</script>
